@@ -109,6 +109,14 @@ select,input[type=text]{width:100%;padding:12px;border:2px solid #ddd;border-rad
 input[type=date],input[type=number]{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;font-size:15px;margin-bottom:10px}
 .progress{height:10px;background:#eee;border-radius:6px;overflow:hidden;margin:10px auto;max-width:300px}
 .progress div{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));width:0%;transition:width .2s}
+.step{display:flex;gap:12px;background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.05);cursor:pointer;border:1px solid #eee}
+.step .num{flex:0 0 34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--green),#0d7a4f);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step b{color:var(--green)} .step p{color:var(--muted);font-size:14px;margin-top:2px}
+.catgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.cat{background:var(--card);border-radius:var(--radius);padding:16px 12px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05);cursor:pointer;border:1px solid #eee}
+.cat .ic{font-size:30px} .cat b{color:var(--green);display:block;margin-top:6px} .cat small{color:var(--muted);font-size:12px}
+.panel{background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.05);display:none}
+.panel h3{color:var(--green);margin-bottom:8px} .panel p{color:#374151;font-size:15px;line-height:1.7}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </style>
 <!-- Google AdSense -->
@@ -143,6 +151,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="card" onclick="go('history')"><div class="ic">🏛️</div><b>History</b></div>
 <div class="card" onclick="go('calendar')"><div class="ic">🌙</div><b>Calendar</b></div>
 <div class="card" onclick="go('tools')"><div class="ic">🧮</div><b>Tools</b></div>
+<div class="card" onclick="go('explore')"><div class="ic">🌍</div><b>Explore Islam</b></div>
 </div>
 </div>
 
@@ -332,6 +341,34 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <button class="btn" onclick="calcZakat()">Calculate Zakat (2.5%)</button>
 <div class="out" id="zk-out"></div>
 <p style="font-size:12px;color:var(--muted);margin-top:8px">Estimate only — confirm nisab and your case with a qualified scholar.</p></div>
+</div>
+
+<!-- EXPLORE -->
+<div class="sec" id="s-explore">
+<button class="back" onclick="go('home')">← Back</button>
+<h2 class="sec-title">🌍 Explore Islam</h2>
+<div class="daily"><small>Welcome</small><p style="margin-top:6px;line-height:1.7">Curious about Islam, or just beginning? You are welcome here. Take your time, read at your own pace, and ask questions with an open heart — no pressure, no sign-up.</p></div>
+<h2 class="sec-title" style="font-size:18px">🌱 New to Islam? A Gentle Start</h2>
+<div class="step" onclick="go('learn')"><div class="num">1</div><div><b>Understand the basics</b><p>Who Allah is, who Prophet Muhammad ﷺ was, and what Muslims believe — short, simple articles.</p></div></div>
+<div class="step" onclick="go('quran')"><div class="num">2</div><div><b>Read the Quran, free</b><p>Start with Al-Fatiha and short surahs, with English and Urdu meanings and audio recitation.</p></div></div>
+<div class="step" onclick="go('prayer')"><div class="num">3</div><div><b>Discover daily prayer</b><p>See prayer times for your city and how the five daily prayers shape a Muslim's day.</p></div></div>
+<div class="step" onclick="go('duas')"><div class="num">4</div><div><b>Learn simple duas</b><p>Short prayers for morning, evening, eating, travelling and everyday moments.</p></div></div>
+<div class="step" onclick="go('hadith')"><div class="num">5</div><div><b>Meet the Prophet's example</b><p>Read short hadith about kindness, honesty and good character in daily life.</p></div></div>
+<div class="daily" style="background:linear-gradient(135deg,#b8860b,#d4a017)"><small>📖 Free Quran</small><p style="margin:6px 0;line-height:1.7">Our complete Digital Quran Reader is free forever — all 114 surahs, translations and recitation, right here. No form, no personal details, nothing to buy.</p><div class="acts"><button onclick="go('quran')">📖 Open Free Quran</button></div></div>
+<h2 class="sec-title" style="font-size:18px">🌍 World of Islam</h2>
+<div class="catgrid">
+<div class="cat" onclick="go('quran')"><div class="ic">📖</div><b>Quran</b><small>Read & listen</small></div>
+<div class="cat" onclick="showPanel('culture')"><div class="ic">🎨</div><b>Culture</b><small>Art & daily life</small></div>
+<div class="cat" onclick="showPanel('science')"><div class="ic">🔭</div><b>Science & Heritage</b><small>Ideas that travelled</small></div>
+<div class="cat" onclick="go('history')"><div class="ic">🏛️</div><b>History</b><small>People & places</small></div>
+<div class="cat" onclick="showPanel('family')"><div class="ic">🏠</div><b>Family</b><small>Home & kindness</small></div>
+<div class="cat" onclick="showPanel('community')"><div class="ic">🤝</div><b>Community</b><small>Neighbours & giving</small></div>
+</div>
+<div class="panel" id="panel-culture"><h3>🎨 Culture</h3><p>Muslim cultures span every continent — languages, food, dress, calligraphy and architecture differ from place to place, while the core faith stays the same. Beautiful writing of Arabic words, geometric patterns and welcoming hospitality are threads you will notice almost everywhere.</p></div>
+<div class="panel" id="panel-science"><h3>🔭 Science & Heritage</h3><p>For centuries, Muslim scholars helped carry and grow knowledge in astronomy, mathematics, medicine and optics, and their books travelled into universities across the world. Words like algebra and algorithm carry that heritage in everyday language today.</p></div>
+<div class="panel" id="panel-family"><h3>🏠 Family</h3><p>Family sits at the centre of Muslim life: respect for parents, kindness between spouses, care for children and keeping ties with relatives. Small daily acts — a shared meal, a phone call, a prayer for someone — are treated as worship too.</p></div>
+<div class="panel" id="panel-community"><h3>🤝 Community</h3><p>Muslims are encouraged to look after neighbours of every faith, feed the hungry and give charity quietly. Mosques often run food banks, classes and open days where anyone can walk in, ask questions and share a cup of tea.</p></div>
+<p style="font-size:13px;color:var(--muted);text-align:center">Questions are welcome. Explore the sections above, and may your search bring you peace. 🤲</p>
 </div>
 
 <footer>Islam — free forever. Quran & prayer data via AlQuran Cloud & Aladhan APIs.</footer>
@@ -986,6 +1023,7 @@ resetTasbih=function(){_reset();updateTasbihUI();};
 const _renderPrayer=renderPrayer;
 renderPrayer=function(j){_renderPrayer(j);try{setPrayerSchedule(j.data.timings);}catch(e){}};
 document.addEventListener('DOMContentLoaded',()=>{loadDailyVerse();homePrayerStrip();loadRamadan();startPrayerCountdown();updateTasbihUI();});
+function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.style.display='none');const el=document.getElementById('panel-'+id);if(el){el.style.display='block';el.scrollIntoView({behavior:'smooth',block:'nearest'});}}
 </script>
 </body>
 </html>
