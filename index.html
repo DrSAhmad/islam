@@ -83,6 +83,15 @@ nav.bottom .ic{font-size:22px;display:block;margin-bottom:2px}
 select,input[type=text]{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;font-size:15px;margin-bottom:10px}
 .btn{background:var(--green);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:15px;cursor:pointer;width:100%}
 .hijri{text-align:center;color:var(--gold);font-weight:700;margin-bottom:10px;font-size:15px}
+
+.qtools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.qtools button{flex:1;min-width:70px;background:#fff;border:2px solid #e5e0d0;border-radius:10px;padding:10px 6px;font-size:13px;cursor:pointer}
+.qtools button.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+.ayah .ur{font-family:'Noto Nastaliq Urdu','Amiri',serif;direction:rtl;text-align:right;font-size:17px;line-height:2.4;color:#374151;margin-top:6px}
+.ayah .acts{display:flex;gap:8px;margin-top:10px}
+.ayah .acts button{background:#f3efe4;border:0;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
+.ayah.playing{outline:2px solid var(--gold)}
+.lastread{background:linear-gradient(135deg,#b8860b,#d4a017);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px;cursor:pointer;font-size:14px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </style>
 <!-- Google AdSense -->
@@ -98,7 +107,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <!-- HOME -->
 <div class="sec on" id="s-home">
 <div class="hero"><h2>السلام علیکم</h2><p>Quran + Audio • Prayer Alerts • Qibla • Hadith • Fiqh • 99 Names • Duas • Tasbih</p></div>
-<div style="background:#14532d;color:#fff;text-align:center;padding:24px 20px;border-radius:16px;margin:16px 0;border:2px solid #c9a227;"> <h2 style="color:#c9a227;margin:0 0 10px;font-size:24px;">Free Salah Tracker — 7-Day Printable</h2> <p style="margin:0 0 16px;font-size:16px;">Print a fresh sheet every week, tick each prayer as you complete it.</p> <a href="https://mindfuldesignes.gumroad.com/l/nxnfgx" style="display:inline-block;background:#c9a227;color:#14532d;font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;font-size:16px;">Download free →</a> <p style="margin:14px 0 0;font-size:13px;">Free on Gumroad · A4 + US Letter</p> </div> <div class="hijri" id="hijri"></div>
+<div class="hijri" id="hijri"></div>
 <div class="grid">
 <div class="card" onclick="go('quran')"><div class="ic">📖</div><b>Quran</b></div>
 <div class="card" onclick="go('prayer')"><div class="ic">🕋</div><b>Prayer Times</b></div>
@@ -112,31 +121,26 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="card" onclick="go('history')"><div class="ic">🏛️</div><b>History</b></div>
 <div class="card" onclick="go('calendar')"><div class="ic">🌙</div><b>Calendar</b></div>
 </div>
- <div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:18px;margin:0 0 16px;box-shadow:0 3px 14px rgba(0,0,0,.06)">
- <h2 style="color:#0d7a4f;font-size:18px;margin:0 0 4px">My Digital Products — $9 each</h2>
- <p style="font-size:13px;color:#6b7280;margin:0 0 12px">By Dr. Saghir Ahmad — instant download, yours to keep.</p>
- <a href="https://mindfuldesignes.gumroad.com/l/mswnzw" style="display:block;padding:12px 0;border-top:1px solid #f0ede6;text-decoration:none;color:#1f2937"><b>AI Prompt Pack for Real Estate Agents</b><br><span style="font-size:13px;color:#6b7280">100 prompts: listings, WhatsApp replies, ads &amp; closing</span> <b style="color:#0d7a4f;float:right">$9</b></a>
- <a href="https://mindfuldesignes.gumroad.com/l/qklgnz" style="display:block;padding:12px 0;border-top:1px solid #f0ede6;text-decoration:none;color:#1f2937"><b>Novel in 30 Days</b><br><span style="font-size:13px;color:#6b7280">30-day workbook: blank page to finished draft</span> <b style="color:#0d7a4f;float:right">$9</b></a>
- <a href="https://mindfuldesignes.gumroad.com/l/iycqyk" style="display:block;padding:12px 0;border-top:1px solid #f0ede6;text-decoration:none;color:#1f2937"><b>MDCAT / ECAT Maths Crash Pack</b><br><span style="font-size:13px;color:#6b7280">Formula bank, 20 worked examples, 100 MCQs + answers</span> <b style="color:#0d7a4f;float:right">$9</b></a>
- <a href="https://mindfuldesignes.gumroad.com/l/qacxhr" style="display:block;padding:12px 0;border-top:1px solid #f0ede6;text-decoration:none;color:#1f2937"><b>Canva Pack for Islamic Content Creators</b><br><span style="font-size:13px;color:#6b7280">50 post &amp; story templates, ready to edit</span> <b style="color:#0d7a4f;float:right">$9</b></a>
- <a href="https://mindfuldesignes.gumroad.com/l/xmnytdq" style="display:block;padding:12px 0;border-top:1px solid #f0ede6;text-decoration:none;color:#1f2937"><b>Small Business Finance Tracker</b><br><span style="font-size:13px;color:#6b7280">Google Sheet + Excel: income, expenses &amp; profit</span> <b style="color:#0d7a4f;float:right">$9</b></a>
- <a href="https://mindfuldesignes.gumroad.com/" style="display:block;text-align:center;background:#0d7a4f;color:#fff;border-radius:10px;padding:12px;margin-top:12px;text-decoration:none;font-size:15px">Browse all products</a>
-</div>
 </div>
 
 <!-- QURAN -->
 <div class="sec" id="s-quran">
 <button class="back" onclick="go('home')">← Back</button>
-<h2 class="sec-title">📖 Holy Quran</h2>
+<h2 class="sec-title">📖 Digital Quran Reader</h2>
+<div id="quran-home">
+<div id="last-read"></div>
+<input type="text" id="surah-search" placeholder="🔍 Search surah — name, number or meaning…" oninput="filterSurahs(this.value)">
 <div id="surah-list" class="list"><div class="loading">Loading surahs…</div></div>
+</div>
 <div id="surah-view" style="display:none">
 <button class="back" onclick="showSurahList()">← All Surahs</button>
 <h2 class="sec-title" id="sv-title"></h2>
-<div style="margin-bottom:12px">
-<select id="tr-sel" onchange="loadSurah(curSurah)">
-<option value="ur.jalandhry">Urdu — Jalandhry</option>
-<option value="en.sahih">English — Saheeh International</option>
-</select>
+<div class="qtools">
+<button id="tg-en" class="on" onclick="toggleTr('en')">English</button>
+<button id="tg-ur" class="on" onclick="toggleTr('ur')">اردو</button>
+<button onclick="fontStep(-2)">A−</button>
+<button onclick="fontStep(2)">A+</button>
+</div>
 <select id="qari-sel" onchange="changeQari()">
 <option value="ar.alafasy">🎙️ Mishary Alafasy</option>
 <option value="ar.abdulbasitmurattal">🎙️ Abdul Basit Samad</option>
@@ -147,8 +151,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </select>
 <button class="btn" id="play-surah-btn" onclick="toggleSurahAudio()" style="margin-top:4px">▶ Play Full Surah Recitation</button>
 <audio id="surah-audio" style="width:100%;margin-top:8px" controls></audio>
+<div id="ayahs" style="margin-top:12px"></div>
+<div class="qtools" style="margin-top:12px">
+<button id="prev-surah" onclick="navSurah(-1)">← Previous Surah</button>
+<button id="next-surah" onclick="navSurah(1)">Next Surah →</button>
 </div>
-<div id="ayahs"></div>
 </div>
 </div>
 
@@ -274,20 +281,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </div>
 </div>
 
-<div style="max-width:640px;margin:0 auto;padding:0 16px 8px">
-<h2 style="color:var(--green);font-size:20px;margin:24px 0 8px">🛍️ Recommended Tools</h2>
-<p style="font-size:13px;color:var(--muted);margin-bottom:12px">Tools by other creators that I recommend. These links are affiliate links: I may earn a small commission if you buy through them, at no extra cost to you. They are separate from Islam's free resources.</p>
-<div style="background:var(--card);border-radius:12px;padding:16px;margin-bottom:12px">
-<p style="font-size:14px;margin-bottom:8px"><b>🎓 Acadashboard 2026: Notion Student OS</b> — a complete Notion system for students. $24.99. <a href="https://sealinemedia.gumroad.com/l/studentacadashboardos?a=326716771" rel="sponsored" style="color:var(--green);font-weight:700">View on Gumroad →</a></p>
-<p style="font-size:14px;margin-bottom:8px"><b>📋 The Dream Life Planner</b> — a simple, aesthetic Notion planner. $18. <a href="https://slowcozykelly.gumroad.com/l/2025notionplanner?a=326716771" rel="sponsored" style="color:var(--green);font-weight:700">View on Gumroad →</a></p>
-<p style="font-size:14px;margin-bottom:8px"><b>🕌 Islamic Self Help Mega Bundle</b> — a complete collection for faith, growth and character. $49.97. <a href="https://islamicselfhelp.gumroad.com/l/selfhelpbundle?a=326716771" rel="sponsored" style="color:var(--green);font-weight:700">View on Gumroad →</a></p>
-<p style="font-size:14px;margin-bottom:8px"><b>🎮 Gamified Life OS</b> — a productivity system that turns your goals into a game. $19+. <a href="https://kevechino.gumroad.com/l/GamifiedLifeOS?a=326716771" rel="sponsored" style="color:var(--green);font-weight:700">View on Gumroad →</a></p>
- <p style="font-size:14px;margin-bottom:8px"><b>📝 All-In-One Student Essay Dashboard</b> — a Notion template for planning, writing and tracking essays. £12. <a href="https://myndkist.gumroad.com/l/essay-dashboard-notion?a=326716771" rel="sponsored" style="color:var(--green);font-weight:700">View on Gumroad →</a>a></p>p>
- <p style="font-size:14px;margin-bottom:8px"><b>🩺 Medical School Planner</b> — a Notion template for medical students: lectures, notes, assignments, exams and clinical tasks. $14+. <a href="https://mjpixelmaster.gumroad.com/l/yitoa?a=326716771" rel="sponsored" style="color:var(--green);font-weight:700">View on Gumroad →</a>a></p>p>
-<p style="font-size:14px;margin-bottom:0"><b>🛒 Gumroad Discover</b> — browse thousands of digital products from independent creators: journals, planners, courses and tools. <a href="https://gumroad.com/discover?a=326716771" rel="sponsored" style="color:var(--green);font-weight:700">Browse Discover →</a></p>
-</div>
-</div>
-
 <footer>Islam — free forever. Quran & prayer data via AlQuran Cloud & Aladhan APIs.</footer>
 
 <nav class="bottom">
@@ -322,40 +315,135 @@ function go(id,btn){
  if(id==='prayer'){renderAlertToggle();if(alertsOn)startAlertChecker();}
 }
 /* ---------- QURAN ---------- */
-let surahsLoaded=false,curSurah=1;
+let surahsLoaded=false,curSurah=1,allSurahs=[],showEn=true,showUr=true;
+let arFont=+(localStorage.getItem('quranFont')||26);
+function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
 async function loadSurahs(){
+ renderLastRead();
  try{
   const r=await fetch('https://api.alquran.cloud/v1/surah');
-  const j=await r.json();
-  const el=document.getElementById('surah-list');el.innerHTML='';
-  j.data.forEach(s=>{
-   const d=document.createElement('div');d.className='row';
-   d.innerHTML=`<div><b>${s.number}. ${s.englishName}</b><br><small>${s.englishNameTranslation} • ${s.numberOfAyahs} ayahs</small></div><div class="ar">${s.name}</div>`;
-   d.onclick=()=>{curSurah=s.number;loadSurah(s.number);};
-   el.appendChild(d);
-  });
+  const j=await r.json();allSurahs=j.data;renderSurahList(allSurahs);
   surahsLoaded=true;
- }catch(e){document.getElementById('surah-list').innerHTML='<div class="err">Could not load. Check internet.</div>';}
+ }catch(e){document.getElementById('surah-list').innerHTML='<div class="err">Could not load surahs. Check internet and reopen Quran.</div>';}
 }
-function showSurahList(){document.getElementById('surah-view').style.display='none';document.getElementById('surah-list').style.display='block';}
-async function loadSurah(n){
- document.getElementById('surah-list').style.display='none';
- const v=document.getElementById('surah-view');v.style.display='block';
- const tr=document.getElementById('tr-sel').value;
- document.getElementById('ayahs').innerHTML='<div class="loading">Loading…</div>';
+function renderSurahList(list){
+ const el=document.getElementById('surah-list');el.innerHTML='';
+ if(!list.length){el.innerHTML='<div class="loading">No surah matches your search.</div>';return;}
+ list.forEach(s=>{
+  const d=document.createElement('div');d.className='row';
+  d.innerHTML=`<div><b>${s.number}. ${esc(s.englishName)}</b><br><small>${esc(s.englishNameTranslation)} • ${s.numberOfAyahs} ayahs • ${s.revelationType}</small></div><div class="ar">${esc(s.name)}</div>`;
+  d.onclick=()=>{curSurah=s.number;loadSurah(s.number);};
+  el.appendChild(d);
+ });
+}
+function filterSurahs(q){
+ q=q.trim().toLowerCase();
+ if(!q){renderSurahList(allSurahs);return;}
+ renderSurahList(allSurahs.filter(s=>String(s.number)===q||s.englishName.toLowerCase().includes(q)||s.englishNameTranslation.toLowerCase().includes(q)||s.name.includes(q)));
+}
+function renderLastRead(){
+ const box=document.getElementById('last-read');if(!box)return;
  try{
-  const [ar,t]=await Promise.all([
-   fetch(`https://api.alquran.cloud/v1/surah/${n}`).then(r=>r.json()),
-   fetch(`https://api.alquran.cloud/v1/surah/${n}/${tr}`).then(r=>r.json())
-  ]);
-  document.getElementById('sv-title').textContent=`${ar.data.englishName} (${ar.data.name})`;
-  const el=document.getElementById('ayahs');el.innerHTML='';
-  ar.data.ayahs.forEach((a,i)=>{
-   const d=document.createElement('div');d.className='ayah';
-   d.innerHTML=`<span class="num">${a.numberInSurah}</span><div class="ar">${a.text}</div><div class="en">${t.data.ayahs[i].text}</div>`;
+  const lr=JSON.parse(localStorage.getItem('quranLastRead')||'null');
+  if(lr&&lr.surah){
+   box.innerHTML=`<div class="lastread" onclick="curSurah=${lr.surah};loadSurah(${lr.surah},${lr.ayah||1})">🔖 <b>Continue reading:</b> ${esc(lr.name||('Surah '+lr.surah))} — Ayah ${lr.ayah||1} ›</div>`;
+   return;
+  }
+ }catch(e){}
+ box.innerHTML='';
+}
+function showSurahList(){
+ stopAyahAudio();
+ document.getElementById('surah-view').style.display='none';
+ document.getElementById('quran-home').style.display='block';
+ renderLastRead();window.scrollTo(0,0);
+}
+function toggleTr(which){
+ if(which==='en'){showEn=!showEn;document.getElementById('tg-en').classList.toggle('on',showEn);}
+ else{showUr=!showUr;document.getElementById('tg-ur').classList.toggle('on',showUr);}
+ document.querySelectorAll('.ayah .en').forEach(e=>e.style.display=showEn?'block':'none');
+ document.querySelectorAll('.ayah .ur').forEach(e=>e.style.display=showUr?'block':'none');
+}
+function fontStep(d){
+ arFont=Math.min(44,Math.max(18,arFont+d));
+ localStorage.setItem('quranFont',arFont);
+ document.querySelectorAll('.ayah .ar').forEach(e=>e.style.fontSize=arFont+'px');
+}
+function navSurah(d){
+ const n=curSurah+d;if(n<1||n>114)return;
+ curSurah=n;loadSurah(n);
+}
+let curAyahData=[];
+async function loadSurah(n,scrollAyah){
+ curSurah=n;
+ document.getElementById('quran-home').style.display='none';
+ const v=document.getElementById('surah-view');v.style.display='block';
+ document.getElementById('ayahs').innerHTML='<div class="loading">Loading surah…</div>';
+ window.scrollTo(0,0);
+ const qari=document.getElementById('qari-sel').value;
+ try{
+  const r=await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,en.sahih,ur.jalandhry,${qari}`);
+  const j=await r.json();
+  const [ar,en,ur,aud]=j.data;
+  surahAudioData=aud;
+  document.getElementById('sv-title').textContent=`${n}. ${ar.englishName} (${ar.name})`;
+  document.getElementById('prev-surah').style.visibility=n>1?'visible':'hidden';
+  document.getElementById('next-surah').style.visibility=n<114?'visible':'hidden';
+  const el=document.getElementById('ayahs');el.innerHTML='';curAyahData=[];
+  ar.ayahs.forEach((a,i)=>{
+   const enT=en.ayahs[i]?en.ayahs[i].text:'';
+   const urT=ur.ayahs[i]?ur.ayahs[i].text:'';
+   const audio=aud.ayahs[i]?aud.ayahs[i].audio:'';
+   curAyahData.push({n:a.numberInSurah,ar:a.text,en:enT,ur:urT,audio});
+   const d=document.createElement('div');d.className='ayah';d.id='ayah-'+a.numberInSurah;
+   d.innerHTML=`<span class="num">${a.numberInSurah}</span>
+   <div class="ar" style="font-size:${arFont}px">${esc(a.text)}</div>
+   <div class="en" style="display:${showEn?'block':'none'}">${esc(enT)}</div>
+   <div class="ur" style="display:${showUr?'block':'none'}">${esc(urT)}</div>
+   <div class="acts">
+   <button onclick="playAyah(${i},this)">▶ Listen</button>
+   <button onclick="copyAyah(${i})">📋 Copy</button>
+   <button onclick="shareAyah(${i})">↗ Share</button>
+   <button onclick="bookmarkAyah(${a.numberInSurah})">🔖 Bookmark</button>
+   </div>`;
    el.appendChild(d);
   });
- }catch(e){document.getElementById('ayahs').innerHTML='<div class="err">Could not load. Check internet.</div>';}
+  localStorage.setItem('quranLastRead',JSON.stringify({surah:n,ayah:scrollAyah||1,name:ar.englishName}));
+  if(scrollAyah&&scrollAyah>1){
+   const t=document.getElementById('ayah-'+scrollAyah);
+   if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'center'}),300);
+  }
+ }catch(e){document.getElementById('ayahs').innerHTML='<div class="err">Could not load this surah. Check internet and try again.</div>';}
+}
+let ayahPlayer=new Audio(),playingIdx=-1;
+function stopAyahAudio(){ayahPlayer.pause();playingIdx=-1;document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing'));}
+function playAyah(i,btn){
+ if(playingIdx===i){stopAyahAudio();if(btn)btn.textContent='▶ Listen';return;}
+ const a=curAyahData[i];if(!a||!a.audio)return;
+ stopAyahAudio();
+ document.querySelectorAll('.ayah .acts button:first-child').forEach(b=>b.textContent='▶ Listen');
+ ayahPlayer.src=a.audio;ayahPlayer.play();playingIdx=i;
+ const card=document.getElementById('ayah-'+a.n);if(card)card.classList.add('playing');
+ if(btn)btn.textContent='⏸ Pause';
+ ayahPlayer.onended=()=>{stopAyahAudio();if(btn)btn.textContent='▶ Listen';};
+}
+function ayahText(i){
+ const a=curAyahData[i];
+ return `${a.ar}\n\n${a.en}\n${a.ur}\n— Quran ${curSurah}:${a.n}`;
+}
+async function copyAyah(i){
+ try{await navigator.clipboard.writeText(ayahText(i));alert('Ayah copied ✅');}
+ catch(e){alert(ayahText(i));}
+}
+async function shareAyah(i){
+ const t=ayahText(i);
+ if(navigator.share){try{await navigator.share({title:'Quran '+curSurah+':'+curAyahData[i].n,text:t});}catch(e){}}
+ else copyAyah(i);
+}
+function bookmarkAyah(ayah){
+ const name=(allSurahs.find(s=>s.number===curSurah)||{}).englishName||('Surah '+curSurah);
+ localStorage.setItem('quranLastRead',JSON.stringify({surah:curSurah,ayah:ayah,name:name}));
+ alert('🔖 Bookmarked: '+name+' — Ayah '+ayah);
 }
 /* ---------- PRAYER ---------- */
 let prayerLoaded=false,lat=null,lng=null;
@@ -717,19 +805,5 @@ async function loadCalendar(){
  }catch(e){document.getElementById('cal-box').innerHTML='<div class="err">Could not load.</div>';}
 }
 </script>
-<!-- More free sites by Dr. Saghir Ahmad -->
-<nav style="background:#0e3b24;color:#fff;padding:18px 16px;text-align:center;font-family:system-ui,Arial,sans-serif" aria-label="More free sites">
-<p style="margin:0 0 10px;font-size:13px;letter-spacing:2px;color:#c9a227">MORE FREE SITES BY DR. SAGHIR AHMAD</p>
-<p style="margin:0;font-size:15px;line-height:2">
-<a style="color:#fff" href="https://drsahmad.github.io/islam/">Islam — Islamic Companion</a> ·
-<a style="color:#fff" href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a> ·
-<a style="color:#fff" href="https://drsahmad.github.io/sehat/">Sehat — Health</a> ·
-<a style="color:#fff" href="https://drsahmad.github.io/zubaan/">Zubaan — Learn Languages</a> ·
-<a style="color:#fff" href="https://drsahmad.github.io/apk-tools/">APK Tools</a> ·
-<a style="color:#fff" href="https://drsahmad.github.io/travel.html">Travel</a> ·
- <a style="color:#fff" href="https://drsahmad.github.io/hireme.html">HIRE ME — Free Job Marketplace</a> ·
-<a style="color:#fff" href="https://text-to-image-free.blogspot.com/">Blog</a> ·
-<a style="color:#fff" href="https://mindfuldesignes.gumroad.com/">Mindful Designes Store</a> · <a style="color:#fff" href="https://movewellhealthy.liveblog365.com/">Move Well Healthy</a>
-</p></nav>
 </body>
 </html>
