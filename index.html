@@ -92,6 +92,23 @@ select,input[type=text]{width:100%;padding:12px;border:2px solid #ddd;border-rad
 .ayah .acts button{background:#f3efe4;border:0;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
 .ayah.playing{outline:2px solid var(--gold)}
 .lastread{background:linear-gradient(135deg,#b8860b,#d4a017);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px;cursor:pointer;font-size:14px}
+.daily{background:linear-gradient(135deg,#0a5c3c,#0d7a4f);color:#fff;border-radius:var(--radius);padding:18px;margin-bottom:12px}
+.daily .ar{font-family:'Amiri Quran','Amiri',serif;font-size:23px;line-height:2.1;text-align:right;direction:rtl;margin:8px 0}
+.daily .ur{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;line-height:2.2;font-size:16px;opacity:.95}
+.daily small{opacity:.85}
+.daily .acts{display:flex;gap:8px;margin-top:10px}
+.daily .acts button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:13px}
+.countstrip{display:flex;gap:10px;margin-bottom:12px}
+.countstrip .cb{flex:1;background:var(--card);border-radius:var(--radius);padding:14px 10px;text-align:center;box-shadow:0 3px 14px rgba(0,0,0,.06);border:1px solid #eee;cursor:pointer}
+.countstrip .cb b{color:var(--green);font-size:17px;display:block}
+.countstrip .cb small{color:var(--muted);font-size:12px}
+.tool{background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.tool h3{color:var(--green);margin-bottom:10px}
+.tool .out{background:#e8f7ef;border-radius:10px;padding:12px;margin-top:10px;font-size:15px;display:none}
+.tool label{font-size:13px;color:var(--muted);display:block;margin:8px 0 4px}
+input[type=date],input[type=number]{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;font-size:15px;margin-bottom:10px}
+.progress{height:10px;background:#eee;border-radius:6px;overflow:hidden;margin:10px auto;max-width:300px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));width:0%;transition:width .2s}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </style>
 <!-- Google AdSense -->
@@ -108,6 +125,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="sec on" id="s-home">
 <div class="hero"><h2>السلام علیکم</h2><p>Quran + Audio • Prayer Alerts • Qibla • Hadith • Fiqh • 99 Names • Duas • Tasbih</p></div>
 <div class="hijri" id="hijri"></div>
+<div class="countstrip">
+<div class="cb" onclick="go('prayer')"><small>🕋 Next Prayer</small><b id="next-prayer">—</b><small id="next-count">tap for times</small></div>
+<div class="cb" onclick="go('tools')"><small>🌙 Ramadan</small><b id="ramadan-days">—</b><small id="ramadan-date">countdown</small></div>
+</div>
+<div class="daily" id="daily-verse"><small>📖 Verse of the Day</small><div class="loading" style="color:#fff">Loading…</div></div>
 <div class="grid">
 <div class="card" onclick="go('quran')"><div class="ic">📖</div><b>Quran</b></div>
 <div class="card" onclick="go('prayer')"><div class="ic">🕋</div><b>Prayer Times</b></div>
@@ -120,6 +142,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="card" onclick="go('fiqh')"><div class="ic">⚖️</div><b>Fiqh</b></div>
 <div class="card" onclick="go('history')"><div class="ic">🏛️</div><b>History</b></div>
 <div class="card" onclick="go('calendar')"><div class="ic">🌙</div><b>Calendar</b></div>
+<div class="card" onclick="go('tools')"><div class="ic">🧮</div><b>Tools</b></div>
 </div>
 </div>
 
@@ -165,6 +188,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <h2 class="sec-title">🕋 Prayer Times</h2>
 <div id="alert-toggle-box"></div>
 <div class="hijri" id="hijri2"></div>
+<div class="daily" style="text-align:center"><small>Next Prayer</small><div id="p-count-name" style="font-size:22px;font-weight:800">—</div><div id="p-count-time" style="font-size:30px;font-weight:800;color:#ffd970">--:--:--</div></div>
 <div id="prayer-box"><div class="loading">Getting your location…</div></div>
 <div style="margin-top:12px">
 <input type="text" id="city-in" placeholder="Or enter city (e.g. Lahore)">
@@ -188,6 +212,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="sec" id="s-names">
 <button class="back" onclick="go('home')">← Back</button>
 <h2 class="sec-title">✨ 99 Names of Allah</h2>
+<input type="text" id="name-search" placeholder="🔍 Search name or meaning…" oninput="filterNames(this.value)">
 <div class="namegrid" id="namegrid"></div>
 </div>
 
@@ -213,7 +238,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </select></div>
 <button class="tbtn" onclick="tapTasbih()">TAP</button><br>
 <button class="treset" onclick="resetTasbih()">Reset</button>
-<p style="font-size:13px;color:var(--muted);margin-top:10px">Target: 100 • vibrates every 33</p>
+<div style="max-width:300px;margin:12px auto 0"><select id="t-target" onchange="tasbihTarget()"><option value="33">Target 33</option><option value="100" selected>Target 100</option><option value="500">Target 500</option><option value="1000">Target 1000</option></select></div>
+<div class="progress"><div id="t-prog"></div></div>
+<p style="font-size:13px;color:var(--muted)" id="t-rounds">Rounds completed: 0 • vibrates every 33</p>
 </div>
 </div>
 
@@ -281,6 +308,32 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </div>
 </div>
 
+<!-- TOOLS -->
+<div class="sec" id="s-tools">
+<button class="back" onclick="go('home')">← Back</button>
+<h2 class="sec-title">🧮 Islamic Tools</h2>
+<div class="tool"><h3>🌙 Ramadan Countdown</h3><div id="ramadan-box"><div class="loading">Loading…</div></div></div>
+<div class="tool"><h3>📅 Hijri ↔ Gregorian Converter</h3>
+<label>Gregorian date</label><input type="date" id="conv-g">
+<button class="btn" onclick="convGtoH()">Convert to Hijri</button>
+<div class="out" id="conv-g-out"></div>
+<label style="margin-top:16px">Hijri date (day-month-year, e.g. 01-09-1448)</label>
+<input type="text" id="conv-h" placeholder="DD-MM-YYYY">
+<button class="btn" onclick="convHtoG()">Convert to Gregorian</button>
+<div class="out" id="conv-h-out"></div>
+<p style="font-size:12px;color:var(--muted);margin-top:8px">Via Aladhan calendar API. Moon sighting may shift dates by a day.</p></div>
+<div class="tool"><h3>💰 Zakat Calculator</h3>
+<label>Cash & bank balance</label><input type="number" id="zk-cash" min="0" placeholder="0">
+<label>Gold & silver value</label><input type="number" id="zk-gold" min="0" placeholder="0">
+<label>Business goods / trade stock value</label><input type="number" id="zk-trade" min="0" placeholder="0">
+<label>Money owed to you (expected back)</label><input type="number" id="zk-owed" min="0" placeholder="0">
+<label>Debts you owe</label><input type="number" id="zk-debt" min="0" placeholder="0">
+<label>Nisab threshold (value of 87.48g gold in your currency)</label><input type="number" id="zk-nisab" min="0" placeholder="Enter current nisab value">
+<button class="btn" onclick="calcZakat()">Calculate Zakat (2.5%)</button>
+<div class="out" id="zk-out"></div>
+<p style="font-size:12px;color:var(--muted);margin-top:8px">Estimate only — confirm nisab and your case with a qualified scholar.</p></div>
+</div>
+
 <footer>Islam — free forever. Quran & prayer data via AlQuran Cloud & Aladhan APIs.</footer>
 
 <nav class="bottom">
@@ -312,6 +365,7 @@ function go(id,btn){
  if(id==='calendar'&&!calLoaded)loadCalendar();
  if(id==='fiqh'&&!fiqhLoaded)renderFiqh();
  if(id==='history'&&!histLoaded)renderHistory();
+ if(id==='tools')loadRamadan();
  if(id==='prayer'){renderAlertToggle();if(alertsOn)startAlertChecker();}
 }
 /* ---------- QURAN ---------- */
@@ -804,6 +858,134 @@ async function loadCalendar(){
   <p style="margin-top:12px;font-size:14px;color:var(--muted)">Islamic months: Muharram, Safar, Rabi' al-Awwal, Rabi' al-Thani, Jumada al-Ula, Jumada al-Akhirah, Rajab, Sha'ban, Ramadan, Shawwal, Dhul-Qa'dah, Dhul-Hijjah.</p>`;
  }catch(e){document.getElementById('cal-box').innerHTML='<div class="err">Could not load.</div>';}
 }
+
+/* ---------- DAILY VERSE / COUNTDOWNS / TOOLS ---------- */
+let dailyVerse=null;
+async function loadDailyVerse(){
+ const box=document.getElementById('daily-verse');if(!box)return;
+ const dayNum=Math.floor(Date.now()/86400000);
+ const ayahNo=(dayNum%6236)+1;
+ try{
+  const r=await fetch(`https://api.alquran.cloud/v1/ayah/${ayahNo}/editions/quran-uthmani,en.sahih,ur.jalandhry`);
+  const j=await r.json();const[ar,en,ur]=j.data;
+  dailyVerse={ar:ar.text,en:en.text,ur:ur.text,ref:`${ar.surah.englishName} ${ar.surah.number}:${ar.numberInSurah}`};
+  box.innerHTML=`<small>📖 Verse of the Day — ${esc(dailyVerse.ref)}</small>
+  <div class="ar">${esc(ar.text)}</div><div>${esc(en.text)}</div><div class="ur">${esc(ur.text)}</div>
+  <small>Source: AlQuran Cloud (Saheeh International / Jalandhry)</small>
+  <div class="acts"><button onclick="shareDaily()">↗ Share</button><button onclick="copyDaily()">📋 Copy</button><button onclick="go('quran')">📖 Read Quran</button></div>`;
+ }catch(e){box.innerHTML='<small>📖 Verse of the Day</small><div>Could not load. Check internet.</div>';}
+}
+function dailyText(){return dailyVerse?`${dailyVerse.ar}\n\n${dailyVerse.en}\n${dailyVerse.ur}\n— Quran ${dailyVerse.ref}`:'';}
+async function shareDaily(){const t=dailyText();if(navigator.share){try{await navigator.share({title:'Verse of the Day',text:t});}catch(e){}}else copyDaily();}
+async function copyDaily(){try{await navigator.clipboard.writeText(dailyText());alert('Verse copied ✅');}catch(e){alert(dailyText());}}
+let prayerSchedule=[];
+function startPrayerCountdown(){
+ setInterval(()=>{
+  if(!prayerSchedule.length)return;
+  const now=new Date();let nxt=null;
+  for(const p of prayerSchedule){if(p.time>now){nxt=p;break;}}
+  if(!nxt){const f=prayerSchedule[0];const t=new Date(f.time);t.setDate(t.getDate()+1);nxt={name:f.name+' (tomorrow)',time:t};}
+  const diff=nxt.time-now;
+  const h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000),sec=Math.floor(diff%60000/1000);
+  const cd=`${h}h ${String(m).padStart(2,'0')}m ${String(sec).padStart(2,'0')}s`;
+  const np=document.getElementById('next-prayer'),nc=document.getElementById('next-count');
+  if(np)np.textContent=nxt.name.replace(' (tomorrow)','');
+  if(nc)nc.textContent='in '+cd;
+  const pn=document.getElementById('p-count-name'),pt=document.getElementById('p-count-time');
+  if(pn)pn.textContent=nxt.name;
+  if(pt)pt.textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+ },1000);
+}
+async function homePrayerStrip(){
+ try{
+  const r=await fetch('https://api.aladhan.com/v1/timingsByCity?city=Islamabad&country=Pakistan&method=1');
+  const j=await r.json();const t=j.data.timings,h=j.data.date.hijri;
+  const hd=`${h.day} ${h.month.en} ${h.year} AH`;
+  const hEl=document.getElementById('hijri');if(hEl&&!hEl.textContent)hEl.textContent='🌙 '+hd;
+  setPrayerSchedule(t);
+ }catch(e){}
+}
+function setPrayerSchedule(t){
+ prayerSchedule=[['Fajr',t.Fajr],['Sunrise',t.Sunrise],['Dhuhr',t.Dhuhr],['Asr',t.Asr],['Maghrib',t.Maghrib],['Isha',t.Isha]].map(([n,tm])=>{
+  const[a,b]=tm.split(':').map(Number);const d=new Date();d.setHours(a,b,0,0);return{name:n,time:d};});
+}
+let ramadanLoaded=false;
+async function loadRamadan(){
+ if(ramadanLoaded)return;
+ const box=document.getElementById('ramadan-box');
+ try{
+  const today=new Date();
+  const ds=String(today.getDate()).padStart(2,'0')+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+today.getFullYear();
+  const r=await fetch('https://api.aladhan.com/v1/gToH/'+ds);const j=await r.json();
+  const h=j.data.hijri;let year=+h.year;
+  if(+h.month.number>9||(+h.month.number===9&&+h.day>1))year+=1;
+  const r2=await fetch(`https://api.aladhan.com/v1/hToG/01-09-${year}`);const j2=await r2.json();
+  const g=j2.data.gregorian;
+  const target=new Date(+g.year,+g.month.number-1,+g.day);
+  const days=Math.ceil((target-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/86400000);
+  const label=days<=0?'Ramadan has begun 🌙':days+' days to Ramadan';
+  if(box)box.innerHTML=`<div style="text-align:center"><div style="font-size:34px;font-weight:800;color:var(--green)">${days<=0?'🌙':days}</div><div>${label}</div><small style="color:var(--muted)">1 Ramadan ${year} AH ≈ ${g.day} ${g.month.en} ${g.year} (subject to moon sighting)</small></div>`;
+  const rd=document.getElementById('ramadan-days'),rdt=document.getElementById('ramadan-date');
+  if(rd)rd.textContent=days<=0?'🌙 Now':days+' days';
+  if(rdt)rdt.textContent=`1 Ramadan ≈ ${g.day} ${g.month.en} ${g.year}`;
+  ramadanLoaded=true;
+ }catch(e){if(box)box.innerHTML='<div class="err">Could not load Ramadan date.</div>';}
+}
+async function convGtoH(){
+ const v=document.getElementById('conv-g').value;const out=document.getElementById('conv-g-out');
+ if(!v){out.style.display='block';out.textContent='Pick a date first.';return;}
+ const[y,m,d]=v.split('-');
+ out.style.display='block';out.textContent='Converting…';
+ try{
+  const r=await fetch(`https://api.aladhan.com/v1/gToH/${d}-${m}-${y}`);const j=await r.json();const h=j.data.hijri;
+  out.innerHTML=`🌙 <b>${h.day} ${h.month.en} ${h.year} AH</b> (${h.weekday.en})`;
+ }catch(e){out.textContent='Could not convert. Check internet.';}
+}
+async function convHtoG(){
+ const v=document.getElementById('conv-h').value.trim();const out=document.getElementById('conv-h-out');
+ out.style.display='block';
+ if(!/^\d{1,2}-\d{1,2}-\d{3,4}$/.test(v)){out.textContent='Enter Hijri date as DD-MM-YYYY, e.g. 01-09-1448.';return;}
+ out.textContent='Converting…';
+ try{
+  const r=await fetch('https://api.aladhan.com/v1/hToG/'+v);const j=await r.json();const g=j.data.gregorian;
+  out.innerHTML=`📅 <b>${g.day} ${g.month.en} ${g.year}</b> (${g.weekday.en})`;
+ }catch(e){out.textContent='Could not convert. Check internet.';}
+}
+function calcZakat(){
+ const v=id=>Math.max(0,parseFloat(document.getElementById(id).value)||0);
+ const assets=v('zk-cash')+v('zk-gold')+v('zk-trade')+v('zk-owed');
+ const net=Math.max(0,assets-v('zk-debt'));
+ const nisab=v('zk-nisab');const out=document.getElementById('zk-out');out.style.display='block';
+ const fmt=n=>n.toLocaleString(undefined,{maximumFractionDigits:2});
+ if(nisab>0&&net<nisab){out.innerHTML=`Net zakatable wealth: <b>${fmt(net)}</b><br>Below nisab (${fmt(nisab)}) — no zakat due on this estimate.`;return;}
+ out.innerHTML=`Net zakatable wealth: <b>${fmt(net)}</b><br>Zakat due (2.5%): <b style="color:var(--green);font-size:19px">${fmt(net*0.025)}</b>${nisab===0?'<br><small>Enter nisab value to check eligibility.</small>':''}`;
+}
+function filterNames(q){
+ q=q.trim().toLowerCase();
+ document.querySelectorAll('#namegrid .ncard').forEach(c=>{
+  c.style.display=!q||c.textContent.toLowerCase().includes(q)?'block':'none';});
+}
+let tRounds=+(localStorage.getItem('tasbihRounds')||0);
+function tasbihTarget(){updateTasbihUI();}
+function updateTasbihUI(){
+ const target=+(document.getElementById('t-target')||{}).value||100;
+ const prog=document.getElementById('t-prog');
+ if(prog)prog.style.width=Math.min(100,(tcount%target)/target*100)+'%';
+ const rd=document.getElementById('t-rounds');
+ if(rd)rd.textContent=`Rounds completed: ${tRounds} • target ${target} • vibrates every 33`;
+}
+const _tap=tapTasbih;
+tapTasbih=function(){
+ _tap();
+ const target=+(document.getElementById('t-target')||{}).value||100;
+ if(tcount>0&&tcount%target===0){tRounds++;localStorage.setItem('tasbihRounds',tRounds);if(navigator.vibrate)navigator.vibrate([120,60,120]);}
+ updateTasbihUI();
+};
+const _reset=resetTasbih;
+resetTasbih=function(){_reset();updateTasbihUI();};
+const _renderPrayer=renderPrayer;
+renderPrayer=function(j){_renderPrayer(j);try{setPrayerSchedule(j.data.timings);}catch(e){}};
+document.addEventListener('DOMContentLoaded',()=>{loadDailyVerse();homePrayerStrip();loadRamadan();startPrayerCountdown();updateTasbihUI();});
 </script>
 </body>
 </html>
