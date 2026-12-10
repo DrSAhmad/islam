@@ -118,6 +118,48 @@ input[type=date],input[type=number]{width:100%;padding:12px;border:2px solid #dd
 .panel{background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.05);display:none}
 .panel h3{color:var(--green);margin-bottom:8px} .panel p{color:#374151;font-size:15px;line-height:1.7}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+
+/* === Professional interface upgrade 2026-12-10 === */
+:root{--bg:#f4f1e8;--card:#fffdf8;--ink:#17251f;--muted:#5f6f68;--green:#0b6b45;--green2:#0d7a4f;--deep:#063d28;--gold:#b98a1e;--gold2:#d9b45b;--radius:18px;--shadow:0 8px 28px rgba(6,61,40,.10);--shadow-sm:0 3px 14px rgba(6,61,40,.08)}
+body{background:radial-gradient(900px 420px at 50% -120px,rgba(185,138,30,.16),transparent 60%),linear-gradient(180deg,#f8f5ec,#f1ecdd);font-family:'Segoe UI',-apple-system,Roboto,'Noto Nastaliq Urdu',Arial,sans-serif;line-height:1.55}
+header.top{background:linear-gradient(120deg,var(--deep),var(--green) 55%,#12805a);border-bottom:3px solid var(--gold);box-shadow:0 6px 24px rgba(6,61,40,.28)}
+.hd{padding:16px 18px}
+.hd .logo{width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.14);border:1px solid rgba(217,180,91,.65);border-radius:16px;font-size:30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.hd h1{font-size:25px;letter-spacing:.4px;line-height:1.1}
+.hd small{color:#e9d9a8;font-size:12.5px;letter-spacing:.3px}
+.wrap{padding:20px 16px 8px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--deep) 0%,var(--green) 52%,#159a68 100%);border:1px solid rgba(185,138,30,.55);border-radius:24px;padding:34px 22px 28px;box-shadow:var(--shadow)}
+.hero:before{content:"✦ ✦ ✦";position:absolute;top:12px;left:0;right:0;color:rgba(217,180,91,.75);letter-spacing:14px;font-size:13px}
+.hero:after{content:"";position:absolute;inset:auto -60px -90px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(217,180,91,.35),transparent 70%)}
+.hero h2{font-family:'Amiri','Noto Nastaliq Urdu',serif;font-size:clamp(30px,7vw,44px);font-weight:700;color:#fff;margin:10px 0 8px;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.hero p{position:relative;z-index:1;color:#e7f3ec;font-size:14.5px;letter-spacing:.2px}
+.hijri{color:var(--gold);font-size:16px;margin:4px 0 14px}
+.sec.on{animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid{gap:14px}
+.card{background:linear-gradient(180deg,#fffefb,#fdf8ec);border:1px solid #eadfc4;border-radius:20px;padding:24px 8px 20px;box-shadow:var(--shadow-sm);transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--gold2)}
+.card .ic{font-size:38px;margin-bottom:10px;filter:drop-shadow(0 3px 5px rgba(6,61,40,.18))}
+.card b{font-size:13.5px;color:var(--deep)}
+.sec-title{font-size:23px;color:var(--deep);border-bottom:2px solid var(--gold2);padding-bottom:8px;margin-bottom:16px}
+.back{background:#fff;border:1px solid #e3d7b8;color:var(--green);border-radius:999px;padding:9px 18px;font-weight:600;box-shadow:var(--shadow-sm)}
+.list,.tool,.panel,.step,.cat,.daily,.countstrip .cb{border-radius:20px;box-shadow:var(--shadow-sm)}
+.list{border:1px solid #eadfc4}
+.row{padding:16px 18px;transition:background .15s}
+.row:hover{background:#fbf6e7}
+.ayah,.dua,.art,.artfull,.ncard{border:1px solid #f0e6cb;border-radius:18px;box-shadow:var(--shadow-sm)}
+.ayah{padding:20px}
+.daily{background:linear-gradient(135deg,var(--deep),var(--green) 70%,#12805a);border:1px solid rgba(185,138,30,.6);padding:22px;box-shadow:var(--shadow)}
+.countstrip .cb{border:1px solid #eadfc4;padding:16px 10px}
+.btn{background:linear-gradient(135deg,var(--green),#12805a);border-radius:14px;padding:14px 20px;font-weight:700;box-shadow:0 6px 18px rgba(11,107,69,.30)}
+select,input[type=text],input[type=date],input[type=number]{border:2px solid #e3d7b8;border-radius:14px;background:#fffefb}
+select:focus,input:focus{outline:2px solid var(--gold2);border-color:var(--gold)}
+nav.bottom{background:rgba(255,253,248,.96);backdrop-filter:blur(10px);border-top:2px solid #eadfc4;box-shadow:0 -6px 24px rgba(6,61,40,.12);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+nav.bottom button{border-radius:14px;padding:8px 4px;transition:background .18s,color .18s}
+nav.bottom button.on{color:#fff;background:linear-gradient(135deg,var(--green),#12805a);font-weight:700;box-shadow:0 4px 14px rgba(11,107,69,.35)}
+footer{padding:26px 16px;color:#7a857e}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,1fr)}.hero{padding:44px 30px 36px}}
+@media(max-width:380px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6074529967639717" crossorigin="anonymous"></script>
@@ -131,7 +173,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="wrap">
 <!-- HOME -->
 <div class="sec on" id="s-home">
-<div class="hero"><h2>السلام علیکم</h2><p>Quran + Audio • Prayer Alerts • Qibla • Hadith • Fiqh • 99 Names • Duas • Tasbih</p></div>
+<div class="hero"><h2>اھلا و سھلاً مرحبا</h2><p>Quran + Audio • Prayer Alerts • Qibla • Hadith • Fiqh • 99 Names • Duas • Tasbih</p></div>
 <div class="hijri" id="hijri"></div>
 <div class="countstrip">
 <div class="cb" onclick="go('prayer')"><small>🕋 Next Prayer</small><b id="next-prayer">—</b><small id="next-count">tap for times</small></div>
