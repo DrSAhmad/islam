@@ -1122,7 +1122,7 @@ function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.style.di
  function tickClock(){
   if(!clock)return;const now=new Date();
   const time=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
-  let hijri='';try{hijri=new Intl.DateTimeFormat('en-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
+  let hijri='';try{const parts=new Intl.DateTimeFormat('en-u-ca-islamic',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(now);const g=t=>parts.find(x=>x.type===t).value;const months=['Muharram','Safar',"Rabi' al-Awwal","Rabi' al-Thani",'Jumada al-Ula','Jumada al-Akhirah','Rajab',"Sha'ban",'Ramadan','Shawwal',"Dhul-Qa'dah",'Dhul-Hijjah'];hijri=g('day')+' '+months[parseInt(g('month'),10)-1]+' '+g('year')+' AH';}catch(e){}
   const greg=now.toLocaleDateString([], {weekday:'short',day:'numeric',month:'short',year:'numeric'});
   clock.innerHTML='🕐 <b>'+time+'</b> • '+greg+(hijri?' • 🌙 '+hijri:'');
  }
