@@ -138,7 +138,7 @@ def daily():
 def version_sw(extra):
     sw = read("sw.js")
     sw = re.sub(r"const CACHE_VERSION = '[^']*';\n", "", sw)
-    sw = re.sub(r"const CACHE\s*=\s*["'][^"']*["'];",
+    sw = re.sub(r"const CACHE\s*=\s*\"[^\"]*\";",
                 f"const CACHE_VERSION = '{CACHE_VERSION}'; // bump on every release\nconst CACHE = `islam-${{CACHE_VERSION}}`;", sw, count=1)
     for item in extra:
         if item[2:] and (ROOT / item[2:]).exists() and item not in sw:
